@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RULES.TXT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: 'Courier New', Courier, monospace;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Верхняя панель */
+        .top-bar {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .top-bar .label {
+            font-size: 0.85em;
+            color: #8b949e;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .top-bar h1 {
+            font-size: 2.8em;
+            color: #fff;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .top-bar .author {
+            color: #8b949e;
+            font-size: 0.95em;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .btn-copy {
+            background: #f0883e;
+            color: #0d1117;
+        }
+
+        .btn-raw {
+            background: #21262d;
+            color: #c9d1d9;
+            border: 1px solid #30363d;
+        }
+
+        /* Основной контент */
+        .content {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 40px;
+            line-height: 1.9;
+            font-size: 1.1em;
+        }
+
+        .content .warning-box {
+            border: 3px dashed #f85149;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .content .warning-box h2 {
+            color: #f85149;
+            font-size: 1.5em;
+            letter-spacing: 2px;
+        }
+
+        .content .intro {
+            border-left: 3px solid #30363d;
+            padding-left: 20px;
+            margin: 25px 0 35px 0;
+            color: #c9d1d9;
+            font-style: italic;
+        }
+
+        .content .intro strong {
+            color: #fff;
+            font-style: normal;
+        }
+
+        .content .rule {
+            border-left: 3px solid #30363d;
+            padding-left: 20px;
+            margin: 25px 0;
+        }
+
+        .content .rule-title {
+            color: #f0883e;
+            font-weight: bold;
+        }
+
+        .content a {
+            color: #58a6ff;
+            text-decoration: underline;
+        }
+
+        .content a:hover {
+            color: #79c0ff;
+        }
+
+        .content strong {
+            color: #fff;
+        }
+
+        .content .footer-box {
+            border: 2px solid #30363d;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 35px;
+            color: #c9d1d9;
+        }
+
+        .content .footer-box strong {
+            color: #f0883e;
+        }
+
+        /* Копирование */
+        .copy-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #238636;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            display: none;
+            z-index: 1000;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            .top-bar h1 {
+                font-size: 1.8em;
+            }
+            .content {
+                padding: 20px;
+                font-size: 1em;
+            }
+            .content .warning-box h2 {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="copy-notification" id="copyNotif">✅ Текст скопирован!</div>
+
+    <div class="container">
+
+        <!-- Верхняя панель -->
+        <div class="top-bar">
+            <div class="label">TEXT PREVIEW</div>
+            <h1>RULES.TXT</h1>
+            <div class="author">Uploaded by @afafaa550</div>
+            <div class="buttons">
+                <button class="btn btn-copy" onclick="copyText()">COPY FULL TEXT</button>
+                <a href="rules-raw.txt" class="btn btn-raw">OPEN RAW</a>
+            </div>
+        </div>
+
+        <!-- Контент -->
+        <div class="content" id="rulesContent">
+
+            <div class="warning-box">
+                <h2>⚠️ ПРАВИЛА СООБЩЕСТВА — ЧИТАТЬ ВСЕМ ⚠️</h2>
+            </div>
+
+            <div class="intro">
+                Ребята, мы здесь собираемся, чтобы провести время на + вибе. Модераторы — не злые, они просто следят за порядком, чтобы всем было комфортно. Помните: <strong>стример всегда оставляет за собой последнее слово</strong>.
+            </div>
+
+            <div class="rule">
+                <p><span class="rule-title">1️⃣ БАЗА И ЗАПРЕТКИ.</span> Твич — площадка строгая. Перед тем как что-то написать, дважды подумай, не улетит ли канал (либо ты сам) в бан. Весь список банвордов лежит здесь: <a href="banned-words.md">СПИСОК ЗАПРЕТОК</a>.</p>
+            </div>
+
+            <div class="rule">
+                <p><span class="rule-title">2️⃣ УВАЖЕНИЕ.</span> Мы не приветствуем оскорбление мамы/папы и вообще кого-либо из родственников стримера, и чатеров в том числе, жёсткий хейт, обсуждения политики и разжигание конфликтов. Уважай других, и тебя будут тоже.</p>
+            </div>
+
+            <div class="rule">
+                <p><span class="rule-title">3️⃣ МОДЕРКИ И VIP.</span> Не нужно клянчить статус или роль в чате — это верный способ их никогда не получить.</p>
+            </div>
+
+            <div class="rule">
+                <p><span class="rule-title">4️⃣ БЕЗОПАСНОСТЬ.</span> Не кидайте в чат свои (или чужие) номера телефонов, адреса или данные карт. Мы за приватность.</p>
+            </div>
+
+            <div class="rule">
+                <p><span class="rule-title">5️⃣ СПОЙЛЕРЫ.</span> Не убивайте интерес к игре или фильму. Если стример не просил совета или подсказки — лучше промолчать. Спойлер = мут/бан.</p>
+            </div>
+
+            <div class="rule">
+                <p><span class="rule-title">6️⃣ РЕКЛАМА.</span> Пиар своих каналов, соцсетей или сторонних ресурсов без согласования запрещён. Уважайте чужой труд.</p>
+            </div>
+
+            <div class="rule">
+                <p><span class="rule-title">7️⃣ ЯЗЫК ЧАТА.</span> Общаемся на русском. Мы не против других языков, но модераторы должны понимать, о чём идёт речь.</p>
+            </div>
+
+            <div class="rule">
+                <p><span class="rule-title">9️⃣ СМАЙЛИКИ.</span> Чтобы видеть всю красоту и локальные мемы, поставьте расширение <a href="https://7tv.app" target="_blank">7tv</a>.</p>
+            </div>
+
+            <div class="rule">
+                <p><span class="rule-title">🔟 ТЕЛЕГРАМ.</span> Все анонсы, контент и важные новости — только в Telegram. Там на + вибе типа лол что).</p>
+            </div>
+
+            <div class="rule">
+                <p><span class="rule-title">1️⃣1️⃣ СПАМ И ФЛУД.</span> Огромные полотна текста, одинаковые сообщения (спам) и капс — мимо. Не засоряйте чат.</p>
+            </div>
+
+            <div class="footer-box">
+                <p>✨ Давайте создавать уютную атмосферу всем чатерам и самому стримеру. <strong>Приятного просмотра стрима!</strong> ✨</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function copyText() {
+            const text = document.getElementById('rulesContent').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const notif = document.getElementById('copyNotif');
+                notif.style.display = 'block';
+                setTimeout(() => { notif.style.display = 'none'; }, 2000);
+            });
+        }
+    </script>
+
+</body>
+</html>

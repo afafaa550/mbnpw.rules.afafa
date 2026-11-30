@@ -1,1 +1,0 @@
-# mbnpw.rules.afafa
