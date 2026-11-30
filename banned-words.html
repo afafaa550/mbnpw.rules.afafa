@@ -1,47 +1,310 @@
-Расизм и национализм:
-* нигер/нигга/нггр/нiггер/негрёнок/чёрножопый
-* чурка/чуркобес
-* сионист
-* как оскорбление евреев
-* нага, nagas (как замена n-слова)
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANNED WORDS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-Оскорбления ЛГБТ:
-* пидр/пидор/пидорас/педик
-* гомик/гомосек/гомодрил
-* петух (как оскорбление)
-* трансуха/трансик/членодевка
-* трансгендер (как оскорбление)
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: 'Courier New', Courier, monospace;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
 
-Религия:
-* хиджаб (в издёвке)
-* исламист (как оскорбление)
-* сектант (как оскорбление)
-* шутки, унижающие верующих
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
 
-Национальности:
-* хохол/хохлы
-* москаль/кацап/русня
-* ватник
-* рашист
+        .top-bar {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
 
-Сексуальные издёвки:
-* гомофоб
-* симп
-* инцел
-* вирджин
-* куколд
+        .top-bar .label {
+            font-size: 0.85em;
+            color: #8b949e;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
 
-Угрозы, травля, NSFW:
-* сдохни
-* убей себя
-* чужой адрес, телефон, фамилию
-* конча
-* описания 18+
-* самоубейся/скинься и тд
-* раб/рабство/рабина
+        .top-bar h1 {
+            font-size: 2.8em;
+            color: #f85149;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
 
-Пиратство:
-* пиратка
-* ссылки на торренты
-* кряк
-* обход защиты игр
+        .top-bar .author {
+            color: #8b949e;
+            font-size: 0.95em;
+            margin-bottom: 25px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #21262d;
+            color: #c9d1d9;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        .back-btn:hover {
+            opacity: 0.85;
+        }
+
+        .content {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 40px;
+            line-height: 1.9;
+            font-size: 1.1em;
+        }
+
+        .content .warning-box {
+            border: 3px dashed #f85149;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .content .warning-box h2 {
+            color: #f85149;
+            font-size: 1.4em;
+            letter-spacing: 2px;
+        }
+
+        .intro {
+            margin-bottom: 30px;
+            color: #c9d1d9;
+            padding: 15px;
+            border-left: 3px solid #f85149;
+            background: #161b22;
+            border-radius: 6px;
+        }
+
+        .intro strong {
+            color: #f85149;
+        }
+
+        /* Категории */
+        .category {
+            margin-bottom: 30px;
+        }
+
+        .category-title {
+            color: #f0883e;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #30363d;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-title .emoji {
+            font-size: 1.3em;
+        }
+
+        .banned-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .banned-list li {
+            padding: 10px 18px;
+            margin-bottom: 8px;
+            background: #161b22;
+            border-left: 4px solid #f85149;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .banned-list li:hover {
+            background: #1c2128;
+            transform: translateX(5px);
+        }
+
+        .banned-list li .emoji {
+            margin-right: 8px;
+        }
+
+        .note {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px solid #30363d;
+            border-radius: 10px;
+            text-align: center;
+            color: #8b949e;
+        }
+
+        .note strong {
+            color: #f0883e;
+        }
+
+        .note a {
+            color: #58a6ff;
+            text-decoration: none;
+        }
+
+        .note a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .top-bar h1 { font-size: 1.8em; }
+            .content { padding: 20px; font-size: 1em; }
+            .category-title { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="top-bar">
+            <div class="label">TEXT PREVIEW</div>
+            <h1>BANNED WORDS</h1>
+            <div class="author">Uploaded by @afafaa550</div>
+            <a href="index.html" class="back-btn">← НАЗАД К ПРАВИЛАМ</a>
+        </div>
+
+        <div class="content">
+
+            <div class="warning-box">
+                <h2>🚫 СПИСОК ЗАПРЕТНЫХ СЛОВ И ФРАЗ 🚫</h2>
+            </div>
+
+            <div class="intro">
+                За использование этих слов в чате — <strong>бан без предупреждения</strong>. Твич строгий, не испытывай судьбу. Если сомневаешься — не пиши.
+            </div>
+
+            <!-- Расизм и национализм -->
+            <div class="category">
+                <div class="category-title">
+                    <span class="emoji">🔴</span> Расизм и национализм
+                </div>
+                <ul class="banned-list">
+                    <li>нигер / нигга / нггр / нiггер / негрёнок / чёрножопый</li>
+                    <li>чурка / чуркобес</li>
+                    <li>сионист</li>
+                    <li>как оскорбление евреев</li>
+                    <li>naga, nagas (как замена n-слова)</li>
+                </ul>
+            </div>
+
+            <!-- Оскорбления ЛГБТ -->
+            <div class="category">
+                <div class="category-title">
+                    <span class="emoji">🔴</span> Оскорбления ЛГБТ
+                </div>
+                <ul class="banned-list">
+                    <li>пидр / пидор / пидорас / педик</li>
+                    <li>гомик / гомосек / гомодрил</li>
+                    <li>петух (как оскорбление)</li>
+                    <li>трансуха / трансик / членодевка</li>
+                    <li>трансгендер (как оскорбление)</li>
+                </ul>
+            </div>
+
+            <!-- Религия -->
+            <div class="category">
+                <div class="category-title">
+                    <span class="emoji">🔴</span> Религия
+                </div>
+                <ul class="banned-list">
+                    <li>хиджаб (в издёвке)</li>
+                    <li>исламист (как оскорбление)</li>
+                    <li>сектант (как оскорбление)</li>
+                    <li>шутки, унижающие верующих</li>
+                </ul>
+            </div>
+
+            <!-- Национальности -->
+            <div class="category">
+                <div class="category-title">
+                    <span class="emoji">🔴</span> Национальности
+                </div>
+                <ul class="banned-list">
+                    <li>хохол / хохлы</li>
+                    <li>москаль / кацап / русня</li>
+                    <li>ватник</li>
+                    <li>рашист</li>
+                </ul>
+            </div>
+
+            <!-- Сексуальные издёвки -->
+            <div class="category">
+                <div class="category-title">
+                    <span class="emoji">🔴</span> Сексуальные издёвки
+                </div>
+                <ul class="banned-list">
+                    <li>гомофоб</li>
+                    <li>симп</li>
+                    <li>инцел</li>
+                    <li>вирджин</li>
+                    <li>куколд</li>
+                </ul>
+            </div>
+
+            <!-- Угрозы, травля, NSFW -->
+            <div class="category">
+                <div class="category-title">
+                    <span class="emoji">🔴</span> Угрозы, травля, NSFW
+                </div>
+                <ul class="banned-list">
+                    <li>сдохни</li>
+                    <li>убей себя / самоубейся / скинься</li>
+                    <li>чужой адрес, телефон, фамилию</li>
+                    <li>конча</li>
+                    <li>описания 18+</li>
+                    <li>раб / рабство / рабина</li>
+                </ul>
+            </div>
+
+            <!-- Пиратство -->
+            <div class="category">
+                <div class="category-title">
+                    <span class="emoji">🔴</span> Пиратство
+                </div>
+                <ul class="banned-list">
+                    <li>пиратка</li>
+                    <li>ссылки на торренты</li>
+                    <li>кряк</li>
+                    <li>обход защиты игр</li>
+                </ul>
+            </div>
+
+            <div class="note">
+                <p>⚠️ Список может дополняться. Модераторы оставляют за собой последнее слово.</p>
+                <p style="margin-top: 10px;">
+                    <a href="index.html">← Вернуться к правилам</a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
